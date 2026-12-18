@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oh Chinook — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin-top: 1.6rem;
+      font-size: 1.15rem;
+    }
+    p, li {
+      color: var(--muted);
+    }
+    strong {
+      color: var(--text);
+    }
+    a {
+      color: var(--accent);
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — Oh Chinook</h1>
+    <p class="meta">Effective date: December 18, 2026 &middot; Package: <code>com.ohchinook.app</code></p>
+
+    <p>
+      <strong>Oh Chinook</strong> is an informational environmental and weather front radar designed
+      around privacy-first, zero-account, zero-tracking operation. We do not sell user data, run
+      analytics SDKs, or display third-party advertising.
+    </p>
+
+    <h2>1. Information We Process &amp; How It Is Used</h2>
+    <ul>
+      <li>
+        <strong>Approximate Location (Optional):</strong> If you grant coarse location permission
+        (<code>ACCESS_COARSE_LOCATION</code>), your coordinates are used on-device to reverse-geocode
+        your city name via Android's geocoder and fetch your local 72-hour weather/air-quality grid
+        from <a href="https://open-meteo.com/">Open-Meteo</a> and map/terrain tiles from
+        <a href="https://openfreemap.org/">OpenFreeMap</a> and AWS Open Data (Mapzen Terrarium).
+        If you deny location permission, the app uses a default regional fallback (Calgary, AB) and
+        works without your location. Location history is never uploaded to any developer server.
+      </li>
+      <li>
+        <strong>Symptom Journal &amp; Personal Sensitivity Profile:</strong> Check-ins, severity tags,
+        confounder notes (such as sleep, stress, alcohol, or hydration), and personal trigger
+        correlations are stored <strong>100% locally on your device</strong> in an app-private SQLite
+        database (Room). Android cloud backup (<code>allowBackup="false"</code>) is explicitly
+        disabled so your journal entries are never backed up to cloud storage or transmitted to us.
+      </li>
+      <li>
+        <strong>Background Front Alerts (Optional):</strong> If you enable incoming front notifications,
+        a local WorkManager task periodically checks the Open-Meteo forecast for your latest cached
+        coordinates and posts local notifications on your device.
+      </li>
+    </ul>
+
+    <h2>2. Data Sharing &amp; Third-Party Services</h2>
+    <p>Oh Chinook operates without a developer backend and does not collect personal profiles. The app communicates directly with open data providers solely to fetch forecasts and map tiles:</p>
+    <ul>
+      <li><strong>Open-Meteo</strong> (weather &amp; air quality forecasts — receives grid coordinates only).</li>
+      <li><strong>OpenFreeMap / OpenMapTiles / OpenStreetMap</strong> &amp; <strong>AWS Open Data</strong> (vector map and terrain tiles — standard HTTPS tile requests).</li>
+    </ul>
+
+    <h2>3. Data Retention &amp; Deletion</h2>
+    <p>
+      Because all journal entries and preferences stay strictly on your device, you have full control
+      over deletion at any time:
+    </p>
+    <ul>
+      <li>Delete individual check-ins directly inside the <strong>Journal</strong> sheet in the app.</li>
+      <li>Clear all stored local data via <strong>Android Settings &rarr; Apps &rarr; Oh Chinook &rarr; Storage &rarr; Clear storage</strong>, or by uninstalling the app.</li>
+    </ul>
+
+    <h2>4. Non-Medical Informational Disclaimer</h2>
+    <p>
+      Oh Chinook provides informational weather and environmental front tracking only. It is not a
+      medical device and does not provide medical advice, diagnosis, or treatment.
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      Questions or privacy requests? Contact us at
+      <a href="mailto:ikey66955@gmail.com">ikey66955@gmail.com</a>.
+    </p>
+  </main>
+</body>
+</html>
