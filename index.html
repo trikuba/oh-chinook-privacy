@@ -58,65 +58,104 @@
 <body>
   <main>
     <h1>Privacy Policy — Oh Chinook</h1>
-    <p class="meta">Effective date: December 18, 2026 &middot; Package: <code>com.ohchinook</code></p>
+    <p class="meta">Effective date: December 22, 2026 &middot; Package: <code>com.ohchinook</code></p>
 
     <p>
       <strong>Oh Chinook</strong> is an informational environmental and weather front radar designed
-      around privacy-first, zero-account, zero-tracking operation. We do not sell user data, run
-      analytics SDKs, or display third-party advertising.
+      around privacy-first, zero-account, zero-tracking operation. We do not operate a developer
+      backend server, do not sell user data, do not run analytics SDKs, and do not display
+      third-party advertising.
     </p>
 
     <h2>1. Information We Process &amp; How It Is Used</h2>
     <ul>
       <li>
         <strong>Approximate Location (Optional):</strong> If you grant coarse location permission
-        (<code>ACCESS_COARSE_LOCATION</code>), your coordinates are used on-device to reverse-geocode
-        your city name via Android's geocoder and fetch your local 72-hour weather/air-quality grid
-        from <a href="https://open-meteo.com/">Open-Meteo</a> and map/terrain tiles from
-        <a href="https://openfreemap.org/">OpenFreeMap</a> and AWS Open Data (Mapzen Terrarium).
+        (<code>ACCESS_COARSE_LOCATION</code>), your approximate coordinates are used to:
+        <ul>
+          <li>resolve a nearby city name via Android's platform <code>Geocoder</code> service (which sends approximate coordinates over HTTPS to the device's OS geocoding provider, typically Google Play Services);</li>
+          <li>fetch your local 72-hour weather and air-quality forecast grid from <a href="https://open-meteo.com/">Open-Meteo</a>; and</li>
+          <li>request visible map and terrain tiles from <a href="https://openfreemap.org/">OpenFreeMap</a> and AWS Open Data (Mapzen Terrarium).</li>
+        </ul>
         If you deny location permission, the app uses a default regional fallback (Calgary, AB) and
-        works without your location. Location history is never uploaded to any developer server.
+        works without your location.
+      </li>
+      <li>
+        <strong>Local Storage of Location &amp; Forecast Caches:</strong> To keep the app fast and
+        offline-capable, the app stores only on your device:
+        <ul>
+          <li>your latest resolved location in app-private <code>SharedPreferences</code> (used to reload the radar and, if enabled, run background front alerts);</li>
+          <li>temporary regional weather forecast cache files inside app-private <code>cacheDir</code>; and</li>
+          <li>ambient map tile caches managed by MapLibre inside app-private storage.</li>
+        </ul>
       </li>
       <li>
         <strong>Symptom Journal &amp; Personal Sensitivity Profile:</strong> Check-ins, severity tags,
-        confounder notes (such as sleep, stress, alcohol, or hydration), and personal trigger
+        confounder notes (such as sleep, stress, alcohol, or hydration), a snapshot of the local
+        atmospheric reading and coordinates/city label at check-in time, and personal trigger
         correlations are stored <strong>100% locally on your device</strong> in an app-private SQLite
-        database (Room). Android cloud backup (<code>allowBackup="false"</code>) is explicitly
-        disabled so your journal entries are never backed up to cloud storage or transmitted to us.
+        database (Room, <code>oh_chinook.db</code>). Android cloud backup and device-to-device
+        transfer are explicitly disabled across all app data domains (<code>allowBackup="false"</code>
+        and <code>dataExtractionRules</code>) so your journal entries and cached map/location data
+        are never backed up to cloud storage or transmitted to us.
       </li>
       <li>
         <strong>Background Front Alerts (Optional):</strong> If you enable incoming front notifications,
         a local WorkManager task periodically checks the Open-Meteo forecast for your latest cached
-        coordinates and posts local notifications on your device.
+        coordinates (and resolves the city label via Android's Geocoder if missing), then posts local
+        notifications directly on your device.
       </li>
     </ul>
 
-    <h2>2. Data Sharing &amp; Third-Party Services</h2>
-    <p>Oh Chinook operates without a developer backend and does not collect personal profiles. The app communicates directly with open data providers solely to fetch forecasts and map tiles:</p>
+    <h2>2. Third-Party Services &amp; Cross-Border Transfers</h2>
+    <p>
+      Oh Chinook operates without a developer backend and does not create user profiles. Standard
+      HTTPS requests made directly from your device to the third-party services below necessarily
+      transmit your device's <strong>IP address</strong> and standard request metadata (such as a
+      generic User-Agent), and may be processed on servers outside your province or country
+      (including the United States and the European Union):
+    </p>
     <ul>
-      <li><strong>Open-Meteo</strong> (weather &amp; air quality forecasts — receives grid coordinates only).</li>
-      <li><strong>OpenFreeMap / OpenMapTiles / OpenStreetMap</strong> &amp; <strong>AWS Open Data</strong> (vector map and terrain tiles — standard HTTPS tile requests).</li>
+      <li><strong><a href="https://open-meteo.com/">Open-Meteo</a></strong> — weather and air-quality forecast API (receives forecast grid coordinates and IP address).</li>
+      <li><strong><a href="https://openfreemap.org/">OpenFreeMap</a> / OpenMapTiles / <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></strong> — vector map tiles, styles, fonts, and sprites (receives requested tile indices and IP address).</li>
+      <li><strong>AWS Open Data (<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrarium</a>)</strong> — elevation raster tiles hosted on Amazon S3 (receives requested tile indices and IP address).</li>
+      <li><strong>Android Platform Geocoder (e.g., Google Play Services)</strong> — reverse geocoding of approximate coordinates into a human-readable city name (receives approximate coordinates and IP address).</li>
     </ul>
+    <p>
+      Each provider processes these requests under its own terms and privacy policy. No symptom
+      journal entries, personal notes, or sensitivity profiles are ever sent to these services.
+    </p>
 
     <h2>3. Data Retention &amp; Deletion</h2>
     <p>
-      Because all journal entries and preferences stay strictly on your device, you have full control
-      over deletion at any time:
+      Because all journal entries, cached forecasts, and preferences stay strictly on your device,
+      you have full control over deletion at any time:
     </p>
     <ul>
       <li>Delete individual check-ins directly inside the <strong>Journal</strong> sheet in the app.</li>
-      <li>Clear all stored local data via <strong>Android Settings &rarr; Apps &rarr; Oh Chinook &rarr; Storage &rarr; Clear storage</strong>, or by uninstalling the app.</li>
+      <li>Clear all stored local data (journal, cached forecasts, map tiles, and preferences) via <strong>Android Settings &rarr; Apps &rarr; Oh Chinook &rarr; Storage &rarr; Clear storage</strong>, or by uninstalling the app.</li>
     </ul>
 
-    <h2>4. Non-Medical Informational Disclaimer</h2>
+    <h2>4. Children's Privacy</h2>
     <p>
-      Oh Chinook provides informational weather and environmental front tracking only. It is not a
-      medical device and does not provide medical advice, diagnosis, or treatment.
+      Oh Chinook is not directed at children under 13 years of age and does not knowingly collect
+      personal information from children under 13.
     </p>
 
-    <h2>5. Contact</h2>
+    <h2>5. Non-Medical &amp; Weather Safety Disclaimer</h2>
     <p>
-      Questions or privacy requests? Contact us at
+      Oh Chinook provides informational weather and personal wellness tracking only. It is not a
+      medical device and does not diagnose, treat, cure, or prevent any medical condition. Always
+      consult a qualified healthcare professional for medical advice, diagnosis, or treatment.
+      Weather and air-quality estimates are derived from third-party open data and are not official
+      emergency alerts&mdash;follow Environment Canada or local authorities for severe weather or
+      wildfire smoke advisories.
+    </p>
+
+    <h2>6. Data Controller &amp; Contact</h2>
+    <p>
+      Oh Chinook is maintained by an independent developer based in Alberta, Canada. For privacy
+      questions or requests, contact us at
       <a href="mailto:ikey66955@gmail.com">ikey66955@gmail.com</a>.
     </p>
   </main>
